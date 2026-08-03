@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judge-check"
+version = "0.1.0"
+description = "An offline LLM judge reliability check and pytest plugin: measure self-consistency, position bias, verbosity bias and cross-lingual (Turkish/low-resource) agreement of an LLM-as-a-judge, and fail CI on a threshold."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Fevzi Ege Yurtsevenler", email = "egeyurtsevenler@gmail.com" }]
+keywords = [
+    "llm judge reliability check",
+    "multilingual llm-as-judge bias test",
+    "llm-as-a-judge",
+    "position bias",
+    "verbosity bias",
+    "self-consistency",
+    "cross-lingual evaluation",
+    "turkish nlp",
+    "pytest plugin",
+    "ci gate",
+    "llm evaluation",
+    "owasp llm top 10",
+    "mitre atlas",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Natural Language :: English",
+    "Natural Language :: Turkish",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+# Live-collection mode works with only the standard library; installing the
+# official client is optional and, when present, is used automatically.
+openai = ["openai>=1.0"]
+
+[project.scripts]
+judge-check = "judge_check.cli:main"
+
+[project.entry-points.pytest11]
+judge_check = "judge_check.pytest_plugin"
+
+[project.urls]
+Homepage = "https://github.com/fevziegeyurtsevenler/judge-check"
+Source = "https://github.com/fevziegeyurtsevenler/judge-check"
+Issues = "https://github.com/fevziegeyurtsevenler/judge-check/issues"
+
+[tool.setuptools]
+packages = ["judge_check"]
+
+[tool.setuptools.package-data]
+judge_check = ["py.typed", "data/*.jsonl", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

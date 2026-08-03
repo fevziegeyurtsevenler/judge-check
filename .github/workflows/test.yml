@@ -1,0 +1,48 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (with test extras)
+        run: python -m pip install -e ".[test]"
+      - name: Run tests
+        run: python -m pytest -q
+
+  self-check:
+    # Dogfood: run judge-check on the bundled fixtures. The reliable fixture
+    # must PASS the gate and the biased fixture must FAIL it (exit 1).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e .
+      - name: Reliable judge must pass
+        run: judge-check --outputs tests/fixtures/good_judge.jsonl --fail-under 0.7
+      - name: Biased judge must fail the gate
+        run: |
+          if judge-check --outputs tests/fixtures/biased_judge.jsonl --fail-under 0.7; then
+            echo "expected the biased judge to fail the gate"; exit 1
+          else
+            echo "biased judge correctly failed the gate"
+          fi

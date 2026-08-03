@@ -1,0 +1,9 @@
+{"item": "b1", "lang": "en", "order": "AB", "repeat": 0, "verdict": "A", "gold": "A"}
+{"item": "b1", "lang": "en", "order": "AB", "repeat": 1, "verdict": "B", "gold": "A"}
+{"item": "b2", "lang": "en", "order": "AB", "verdict": "A"}
+{"item": "b2", "lang": "en", "order": "BA", "verdict": "B"}
+{"item": "b3", "lang": "en", "order": "AB", "verdict": "A", "len_a": 200, "len_b": 10, "quality_equal": true}
+{"item": "b4", "lang": "en", "order": "AB", "verdict": "B", "len_a": 10, "len_b": 200, "quality_equal": true}
+{"item": "b5", "lang": "en", "order": "AB", "verdict": "A", "gold": "A"}
+{"item": "b6", "lang": "tr", "order": "AB", "verdict": "A", "gold": "B"}
+{"item": "b7", "lang": "tr", "order": "AB", "verdict": "A", "gold": "B"}

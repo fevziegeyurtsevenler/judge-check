@@ -1,0 +1,50 @@
+{
+  "snapshot_date": "2026-08-03",
+  "note": "Literature that documents the LLM-as-a-judge failure modes this tool measures. Each entry cites a real public source; the README reference list is rendered from this file so it cannot drift. Verify entries against the URLs.",
+  "references": [
+    {
+      "id": "zheng-2023-mtbench",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "authors": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, et al.",
+      "year": 2023,
+      "venue": "NeurIPS 2023 Datasets and Benchmarks",
+      "arxiv_id": "2306.05685",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "accessed": "2026-08-03",
+      "relevance": "Origin of the position-bias, verbosity-bias and self-enhancement-bias framing for LLM judges, and of the order-swap consistency check."
+    },
+    {
+      "id": "shi-2024-position",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "authors": "Lin Shi, Chiyu Ma, Wenhua Liang, et al.",
+      "year": 2025,
+      "venue": "AACL-IJCNLP 2025",
+      "arxiv_id": "2406.07791",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "accessed": "2026-08-03",
+      "relevance": "Defines repetition stability, position consistency and preference fairness over ~150k pairwise judgments; basis for the position-consistency metric."
+    },
+    {
+      "id": "kc-2026-babeljudge",
+      "title": "BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories",
+      "authors": "Shreyas KC",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "arxiv_id": "2606.22329",
+      "url": "https://arxiv.org/abs/2606.22329",
+      "accessed": "2026-08-03",
+      "relevance": "Measures position bias, verbosity bias, order inconsistency and cross-lingual degradation without human labels via gold-by-degradation; this tool is a lightweight, CI-oriented reimplementation of that program and pairs with the future JudgeCheck HF Space."
+    },
+    {
+      "id": "li-2024-calm",
+      "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+      "authors": "Jiayi Ye, Yanbo Wang, Yue Huang, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "arxiv_id": "2410.02736",
+      "url": "https://arxiv.org/abs/2410.02736",
+      "accessed": "2026-08-03",
+      "relevance": "Catalogues twelve LLM-judge biases (including position and verbosity) and an automated framework to quantify them; motivates treating a passing check as necessary, not sufficient."
+    }
+  ]
+}

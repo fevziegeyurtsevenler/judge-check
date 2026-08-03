@@ -1,0 +1,40 @@
+judge-check
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software developed by Fevzi Ege Yurtsevenler.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---------------------------------------------------------------------------
+
+The reliability failure modes this tool measures (position bias, verbosity
+bias, order inconsistency, and cross-lingual degradation of an LLM-as-a-judge)
+are documented by prior work, not discovered here. This project operationalizes
+them as a CI check. Sources are listed in judge_check/data/references.json and
+in the README, and include:
+
+- Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+  (arXiv:2306.05685), which introduced the position/verbosity/self-enhancement
+  bias framing and the order-swap consistency check.
+- Shi et al., "Judging the Judges: A Systematic Study of Position Bias in
+  LLM-as-a-Judge" (arXiv:2406.07791).
+- Shreyas KC, "BabelJudge: Measuring LLM-as-a-Judge Reliability Across
+  Languages and Agent Trajectories" (arXiv:2606.22329), whose gold-by-
+  degradation labelling strategy the bundled calibration set reuses in
+  miniature.
+- Ye et al., "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge"
+  (arXiv:2410.02736).
+
+The bundled calibration set (judge_check/data/calibration.jsonl) is original,
+synthetic, and constructed by the author over indisputable general-knowledge
+facts; it does not redistribute any third-party dataset.

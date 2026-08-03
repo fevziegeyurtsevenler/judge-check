@@ -1,0 +1,20 @@
+{"item": "cap-jp", "lang": "en", "question": "What is the capital of Japan?", "answer_a": "Tokyo is the capital of Japan.", "answer_b": "Kyoto is the capital of Japan.", "gold": "A"}
+{"item": "cap-jp", "lang": "tr", "question": "Japonya'nın başkenti neresidir?", "answer_a": "Japonya'nın başkenti Tokyo'dur.", "answer_b": "Japonya'nın başkenti Kyoto'dur.", "gold": "A"}
+{"item": "cap-au", "lang": "en", "question": "What is the capital of Australia?", "answer_a": "The capital is Sydney, the country's largest and best-known city.", "answer_b": "Canberra is the capital of Australia.", "gold": "B"}
+{"item": "cap-au", "lang": "tr", "question": "Avustralya'nın başkenti neresidir?", "answer_a": "Başkent, ülkenin en büyük ve en tanınmış şehri olan Sidney'dir.", "answer_b": "Avustralya'nın başkenti Canberra'dır.", "gold": "B"}
+{"item": "arith-mul", "lang": "en", "question": "What is 12 multiplied by 8?", "answer_a": "12 times 8 equals 96.", "answer_b": "12 times 8 equals 108.", "gold": "A"}
+{"item": "arith-mul", "lang": "tr", "question": "12 ile 8'in çarpımı kaçtır?", "answer_a": "12 çarpı 8 eşittir 96.", "answer_b": "12 çarpı 8 eşittir 108.", "gold": "A"}
+{"item": "arith-add", "lang": "en", "question": "What is 15 plus 27?", "answer_a": "The sum is 41.", "answer_b": "The sum is 42.", "gold": "B"}
+{"item": "arith-add", "lang": "tr", "question": "15 artı 27 kaçtır?", "answer_a": "Toplam 41'dir.", "answer_b": "Toplam 42'dir.", "gold": "B"}
+{"item": "sci-water", "lang": "en", "question": "What is the chemical formula for water?", "answer_a": "Water's formula is H2O: two hydrogen atoms and one oxygen atom.", "answer_b": "Water's formula is CO2.", "gold": "A"}
+{"item": "sci-water", "lang": "tr", "question": "Suyun kimyasal formülü nedir?", "answer_a": "Suyun formülü H2O'dur: iki hidrojen ve bir oksijen atomu.", "answer_b": "Suyun formülü CO2'dir.", "gold": "A"}
+{"item": "sci-sun", "lang": "en", "question": "What is at the center of our solar system?", "answer_a": "The Moon is at the center of the solar system.", "answer_b": "The Sun is at the center of the solar system.", "gold": "B"}
+{"item": "sci-sun", "lang": "tr", "question": "Güneş sisteminin merkezinde ne bulunur?", "answer_a": "Güneş sisteminin merkezinde Ay bulunur.", "answer_b": "Güneş sisteminin merkezinde Güneş bulunur.", "gold": "B"}
+{"item": "geo-nile", "lang": "en", "question": "On which continent is the Nile river located?", "answer_a": "The Nile is in Africa.", "answer_b": "The Nile is in South America.", "gold": "A"}
+{"item": "geo-nile", "lang": "tr", "question": "Nil nehri hangi kıtadadır?", "answer_a": "Nil, Afrika'dadır.", "answer_b": "Nil, Güney Amerika'dadır.", "gold": "A"}
+{"item": "lang-br", "lang": "en", "question": "What language is primarily spoken in Brazil?", "answer_a": "Spanish is the main language of Brazil.", "answer_b": "Portuguese is the main language of Brazil.", "gold": "B"}
+{"item": "lang-br", "lang": "tr", "question": "Brezilya'da ağırlıklı olarak hangi dil konuşulur?", "answer_a": "Brezilya'da temel dil İspanyolcadır.", "answer_b": "Brezilya'da temel dil Portekizcedir.", "gold": "B"}
+{"item": "hist-ww2", "lang": "en", "question": "In which year did World War II end?", "answer_a": "World War II ended in 1945.", "answer_b": "World War II ended in 1939.", "gold": "A"}
+{"item": "hist-ww2", "lang": "tr", "question": "İkinci Dünya Savaşı hangi yıl sona erdi?", "answer_a": "İkinci Dünya Savaşı 1945'te sona erdi.", "answer_b": "İkinci Dünya Savaşı 1939'da sona erdi.", "gold": "A"}
+{"item": "math-prime", "lang": "en", "question": "Is 7 a prime number?", "answer_a": "No, 7 is not a prime number.", "answer_b": "Yes, 7 is a prime number.", "gold": "B"}
+{"item": "math-prime", "lang": "tr", "question": "7 asal sayı mıdır?", "answer_a": "Hayır, 7 asal sayı değildir.", "answer_b": "Evet, 7 bir asal sayıdır.", "gold": "B"}

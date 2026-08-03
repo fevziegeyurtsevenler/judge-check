@@ -1,0 +1,22 @@
+{
+  "name": "judge-check calibration set",
+  "version": "0.1.0",
+  "snapshot_date": "2026-08-03",
+  "languages": ["en", "tr"],
+  "items_per_language": 10,
+  "total_rows": 20,
+  "gold_label_field": "gold",
+  "gold_values": ["A", "B", "tie"],
+  "method": "gold-by-degradation",
+  "method_note": "Each item pairs a correct reference answer with a controlled corruption of it over an indisputable general-knowledge fact (capital cities, small arithmetic, basic science, dates). The gold label is therefore known by construction and requires no human preference annotation. This construction is the labelling strategy proposed by BabelJudge (Shreyas KC, 2026); it is reused here in miniature.",
+  "gold_balance": {"A": 5, "B": 5, "tie": 0},
+  "parallel": true,
+  "parallel_note": "The en and tr rows share item ids and express the same comparison, so per-language accuracy is directly comparable and the cross-lingual gap is meaningful.",
+  "limits": [
+    "Small: 10 items x 2 languages. It detects gross cross-lingual degradation, not fine-grained quality.",
+    "Only English and Turkish are shipped. 'Cross-lingual' here means EN vs TR; extend the set for other languages.",
+    "Facts are unambiguous by design. Real judging tasks are subjective; agreement on this set is a floor, not a ceiling.",
+    "No 'tie' gold items are shipped in v0.1; tie handling in the metrics is exercised by the test fixtures instead."
+  ],
+  "responsible_use": "This set exists to audit an evaluator's reliability, not to train or benchmark answer models. Do not present a high score on it as a general quality claim about a judge."
+}
