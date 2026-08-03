@@ -1,9 +1,15 @@
-"""Render a :class:`judge_check.metrics.Report` as text, Markdown or JSON."""
+"""Render a :class:`judge_check.metrics.Report` as text, Markdown or JSON.
+
+Also renders the literature/citation list from ``references.json`` so the
+README reference block is generated from data and cannot silently drift; a
+validator test (``tests/test_calibration_data.py``) asserts the README contains
+this rendering.
+"""
 
 from __future__ import annotations
 
 import json
-from typing import Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from .metrics import SUBSCORE_NAMES, Report
 
@@ -88,3 +94,23 @@ def render_markdown(report: Report) -> str:
 
 def render_json(report: Report) -> str:
     return json.dumps(report.as_dict(), ensure_ascii=False, indent=2)
+
+
+def render_reference(ref: Dict[str, Any]) -> str:
+    """Render one citation as a single Markdown bullet, purely from data.
+
+    Format: ``- {authors} ({year}). *{title}.* arXiv:{id} — <{url}>`` (the
+    ``arXiv:{id}`` segment is omitted when the entry carries no arXiv id).
+    """
+    authors = str(ref.get("authors", "")).strip()
+    year = ref.get("year", "")
+    title = str(ref.get("title", "")).strip().rstrip(".")
+    url = str(ref.get("url", "")).strip()
+    arxiv_id = str(ref.get("arxiv_id", "")).strip()
+    arxiv = f"arXiv:{arxiv_id} — " if arxiv_id else ""
+    return f"- {authors} ({year}). *{title}.* {arxiv}<{url}>"
+
+
+def render_references_markdown(references: Iterable[Dict[str, Any]]) -> str:
+    """Render the full reference list as Markdown bullets (one per line)."""
+    return "\n".join(render_reference(r) for r in references)

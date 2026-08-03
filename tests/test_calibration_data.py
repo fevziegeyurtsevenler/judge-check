@@ -7,15 +7,29 @@ rendered from ``references.json``, so keeping these green keeps the docs honest.
 """
 
 import datetime
+import os
 import re
 from collections import Counter
 
-from judge_check import load_calibration, load_calibration_meta, load_references
+from judge_check import (
+    load_calibration,
+    load_calibration_meta,
+    load_references,
+    render_reference,
+)
 
 VALID_GOLD = {"A", "B", "tie"}
 REQUIRED_CALIB_KEYS = {"item", "lang", "question", "answer_a", "answer_b", "gold"}
 ARXIV_RE = re.compile(r"^\d{4}\.\d{4,5}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+README_PATH = os.path.join(REPO_ROOT, "README.md")
+
+
+def _squash(text: str) -> str:
+    """Collapse whitespace runs so wrapped Markdown compares to a rendered line."""
+    return " ".join(text.split())
 
 
 # --------------------------------------------------------------------------- #
@@ -90,3 +104,14 @@ def test_babeljudge_is_cited():
     # The tool explicitly builds on BabelJudge; the citation must be present.
     ids = {r["id"] for r in load_references()}
     assert any("babeljudge" in i for i in ids)
+
+
+def test_readme_reference_block_is_rendered_from_data():
+    # The README claims its reference list is rendered from references.json so it
+    # cannot drift. Enforce that: every reference, rendered purely from the data
+    # file, must appear verbatim (whitespace-insensitive) in the README. If a
+    # citation is edited in the data but not the docs (or vice versa), this fails.
+    readme = _squash(open(README_PATH, encoding="utf-8").read())
+    for ref in load_references():
+        rendered = _squash(render_reference(ref))
+        assert rendered in readme, f"README missing rendered reference:\n{rendered}"

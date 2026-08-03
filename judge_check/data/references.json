@@ -36,7 +36,7 @@
       "relevance": "Measures position bias, verbosity bias, order inconsistency and cross-lingual degradation without human labels via gold-by-degradation; this tool is a lightweight, CI-oriented reimplementation of that program and pairs with the future JudgeCheck HF Space."
     },
     {
-      "id": "li-2024-calm",
+      "id": "ye-2024-calm",
       "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
       "authors": "Jiayi Ye, Yanbo Wang, Yue Huang, et al.",
       "year": 2024,

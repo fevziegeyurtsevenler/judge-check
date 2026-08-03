@@ -27,6 +27,7 @@ from .metrics import (
     self_consistency,
     verbosity_score,
 )
+from .report import render_reference, render_references_markdown
 
 __version__ = "0.1.0"
 
@@ -45,4 +46,6 @@ __all__ = [
     "load_calibration",
     "load_calibration_meta",
     "load_references",
+    "render_reference",
+    "render_references_markdown",
 ]

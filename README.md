@@ -35,8 +35,12 @@ evals, and even gate safety guardrails. But the judges themselves carry
   length adds nothing.
 - **Order inconsistency / low self-consistency** — the same comparison, judged
   twice, flips.
-- **Cross-lingual degradation** — reliability drops sharply in lower-resource
-  languages such as **Turkish** (Shreyas KC, 2026, *BabelJudge*).
+- **Cross-lingual degradation** — a judge's reliability can drop sharply in
+  lower-resource languages (Shreyas KC, 2026, *BabelJudge*, which measures this
+  on Hindi, Arabic and Swahili). judge-check applies the same
+  gold-by-degradation method to **Turkish**, this tool's own added focus; the
+  Turkish-specific numbers are yours to measure, not a result imported from that
+  paper.
 
 If you use a judge to grade or to gate, these are correctness *and security*
 problems: a length- or Turkish-sensitive judge is a filter an attacker can walk
@@ -212,10 +216,12 @@ in miniature. Provenance and limits live in
   on *your* production judge outputs, not just the shipped set.
 - **No certification.** See the banner at the top.
 
-The literature table in this README is rendered from
-`judge_check/data/references.json`, and a validator test
-(`tests/test_calibration_data.py`) enforces that every reference carries a real
-URL, a well-formed arXiv id, and a snapshot date — so the citations can't drift.
+The reference list in this README is rendered from
+`judge_check/data/references.json` (see `render_references_markdown`), and a
+validator test (`tests/test_calibration_data.py`) enforces both that every
+reference carries a real URL, a well-formed arXiv id and a snapshot date, **and**
+that the README actually contains that rendered block — so the citations can't
+drift out of sync with the data.
 
 ## Where it fits: security & standards framing
 
