@@ -287,3 +287,7 @@ discovered by this tool; judge-check operationalizes them as a CI check.
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 Authored by Fevzi Ege Yurtsevenler.
+
+## Citation
+
+To cite this work, use [CITATION.cff](CITATION.cff). Published by [AltaySec](https://altaysec.com.tr).
