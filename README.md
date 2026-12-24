@@ -66,7 +66,7 @@ imputed.
 ## Install
 
 ```console
-$ pip install judge-check          # from a checkout: pip install -e .
+$ pip install git+https://github.com/fevziegeyurtsevenler/judge-check          # from a checkout: pip install -e .
 ```
 
 Zero required runtime dependencies (standard library only). Python 3.8+.
