@@ -1,3 +1,7 @@
+> **Archived.** This project is no longer maintained. See [AltayBench-LLM](https://github.com/fevziegeyurtsevenler/altaybench-llm).
+>
+> **Arşivlendi.** Bu proje artık güncellenmiyor.
+
 # judge-check — an LLM judge reliability check for CI (multilingual, Turkish-aware)
 
 **judge-check is an offline LLM-as-a-judge reliability check and pytest plugin.**
